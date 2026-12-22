@@ -52,6 +52,19 @@ describe("Trainer — POST /api/trainer", () => {
         expect(res.body.trainer.username).toBe("ash");
     });
 
+    // L'interface affiche la Pokéball quand imgUrl est vide : une adresse par
+    // défaut qui ne mène à aucun fichier donnait une image cassée.
+    it("n'invente pas d'image quand le dresseur n'en choisit pas", async () => {
+        const token = await createUser("ash3");
+        const res = await request(app)
+            .post("/api/trainer")
+            .set("Authorization", `Bearer ${token}`)
+            .send({ trainerName: "Sacha" });
+
+        expect(res.status).toBe(201);
+        expect(res.body.trainer.imgUrl).toBeUndefined();
+    });
+
     it("refuse un deuxième dresseur pour le même utilisateur", async () => {
         const token = await createUser("ash2");
         await request(app)

@@ -99,7 +99,16 @@ export default function Profile() {
                 ) : (
                     <div className="profile-card">
                         <div className="profile-avatar">
-                            <img src={trainer.imgUrl || '/pokeball.png'} alt="avatar" />
+                            {/* onError : les profils déjà créés gardent en base l'adresse
+                                d'une image par défaut qui n'existe pas. */}
+                            <img
+                                src={trainer.imgUrl || '/pokeball.png'}
+                                alt="avatar"
+                                onError={e => {
+                                    const img = e.currentTarget;
+                                    if (!img.src.endsWith('/pokeball.png')) img.src = '/pokeball.png';
+                                }}
+                            />
                         </div>
 
                         {editing ? (
