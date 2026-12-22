@@ -20,8 +20,10 @@ const TYPE_FR = {
     steel: 'Acier', fairy: 'Fée',
 };
 
+// \p{L} et non \b\w : pour \w, une lettre accentuée n'est pas une lettre, et
+// « bélier » devenait « BéLier ».
 function formatName(name) {
-    return name.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+    return name.replace(/-/g, ' ').replace(/(^|[^\p{L}])\p{L}/gu, c => c.toUpperCase());
 }
 
 const STAT_LABELS = {
