@@ -576,6 +576,11 @@ body {
     flex-shrink: 0;
 }
 
+/* L'ombre portée ci-dessus écrasait le filtre de .img-silhouette. */
+.detail-image.img-silhouette {
+    filter: brightness(0) saturate(0) opacity(0.6);
+}
+
 .detail-body {
     background: var(--card-bg);
     padding: 1.5rem;

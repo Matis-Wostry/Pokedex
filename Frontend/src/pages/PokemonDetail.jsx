@@ -192,7 +192,7 @@ export default function PokemonDetail() {
                     </div>
                     <img
                         src={pokemon.image}
-                        alt={pokemon.name}
+                        alt={status === 'unseen' ? '?' : pokemon.name}
                         className={`detail-image ${status === 'unseen' ? 'img-silhouette' : ''}`}
                     />
                 </div>
